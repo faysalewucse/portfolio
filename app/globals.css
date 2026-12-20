@@ -316,10 +316,151 @@ body {
   transform: translateY(0);
 }
 
+/* Hero pipeline: stages light up one after another (SRS -> Deploy).
+   8 stages share one cycle; each step is 1/8 (12.5%) of it. Elements are
+   offset by --i steps. Node i is lit for its step; during most
+   of that step a pulse runs along its connector to node i+1. The connector
+   spans only the gap between boxes. */
+.pipe-node,
+.pipe-label,
+.pipe-comet {
+  --pipe-step: 1.8s;
+  animation-duration: calc(var(--pipe-step) * 8);
+  animation-delay: calc(var(--pipe-step) * var(--i, 0));
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.pipe-node {
+  border-color: var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  animation-name: pipeNodeLit;
+}
+@keyframes pipeNodeLit {
+  /* Brightens over ~0.35s as the comet is absorbed, with a soft burst of
+     glow and a ring that settle into the steady lit state. */
+  0% {
+    border-color: var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  2.5% {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+    color: var(--accent);
+    box-shadow:
+      0 0 36px var(--accent-soft),
+      0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent);
+    transform: scale(1.1);
+    animation-timing-function: ease-in-out;
+  }
+  5.5%,
+  12.5% {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+    color: var(--accent);
+    box-shadow:
+      0 0 28px var(--accent-soft),
+      0 0 0 0 transparent;
+    transform: scale(1.06);
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  100% {
+    border-color: var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent;
+    transform: scale(1);
+  }
+}
+
+.pipe-label {
+  color: var(--text);
+  animation-name: pipeLabelLit;
+}
+@keyframes pipeLabelLit {
+  0% { color: var(--text); animation-timing-function: ease-out; }
+  2.5%, 12.5% { color: var(--accent); animation-timing-function: ease-in-out; }
+  17%, 100% { color: var(--text); }
+}
+
+/* Track between boxes, visible at rest. */
+.pipe-track {
+  background: color-mix(in srgb, var(--accent) 28%, var(--border-strong));
+}
+/* Clip the comet to the gap horizontally (it emerges from one box and is
+   swallowed by the next) while letting its glow spill vertically. */
+.pipe-connector {
+  clip-path: inset(-12px 0);
+}
+
+/* Comet: a bright star head with a tail fading out behind it. Its right edge
+   (the head) sits at `left`, so it touches the next box exactly when left
+   hits 100% — at 12.5%, the same instant that box lights. */
+.pipe-comet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 72px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 35%, transparent) 55%,
+    var(--accent)
+  );
+  transform: translate(-100%, -50%);
+  opacity: 0;
+  animation-name: pipeComet;
+}
+.pipe-comet::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--accent) 35%, #fff);
+  box-shadow:
+    0 0 4px 1px var(--accent),
+    0 0 12px 3px var(--accent),
+    0 0 24px 6px var(--accent-soft);
+}
+@keyframes pipeComet {
+  /* Head accelerates gently and reaches the next box at 12.5% while still
+     moving; the tail then keeps sliding in (one comet-length, via its own
+     width) and fades, so it is swallowed rather than cut off. */
+  0% { left: 0; transform: translate(-100%, -50%); opacity: 0; }
+  3% {
+    left: 0;
+    transform: translate(-100%, -50%);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.75);
+  }
+  12.5% {
+    left: 100%;
+    transform: translate(-100%, -50%);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.15, 0.45, 0.4, 1);
+  }
+  17%, 100% { left: 100%; transform: translate(0, -50%); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trace-flow,
   .trace-vertical,
   .status-dot,
+  .pipe-node,
+  .pipe-label,
+  .pipe-comet,
   .reveal {
     animation: none !important;
   }

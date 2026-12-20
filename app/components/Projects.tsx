@@ -25,7 +25,7 @@ type Group = {
   projects: Project[];
 };
 
-const GROUPS: Group[] = [
+export const GROUPS: Group[] = [
   {
     id: "nerddevs",
     company: <NerddevsLink />,
