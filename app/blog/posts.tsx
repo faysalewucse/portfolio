@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { IosCliPost } from "./IosCliPost";
+import { Realistic3dPost } from "./Realistic3dPost";
 
 export type PostType = "tech" | "islam";
 
@@ -46,6 +48,11 @@ export const TAXONOMY: TypeDef[] = [
         slug: "web",
         label: "Web",
         description: "Frontend and backend on the web.",
+      },
+      {
+        slug: "ai",
+        label: "AI",
+        description: "Prompts and creative workflows.",
       },
     ],
   },
@@ -144,6 +151,27 @@ export const POSTS: PostMeta[] = [
     category: "app",
     subcategory: "ios",
   },
+  {
+    slug: "realistic-3d-keywords",
+    title: "“Make it realistic” is not an instruction. These 12 keywords are.",
+    summary:
+      "Twelve 3D terms to use in your prompts, what each one does, and an example line to copy. In English and Bangla.",
+    date: "2026-12-31",
+    readMinutes: 7,
+    type: "tech",
+    category: "ai",
+  },
+  {
+    slug: "ship-ios-from-cli",
+    title: "Shipping an iOS app to App Store Connect from the command line",
+    summary:
+      "Build, validate and upload with Flutter and the tools Xcode already gives you, then put it all in one script.",
+    date: "2026-12-31",
+    readMinutes: 6,
+    type: "tech",
+    category: "app",
+    subcategory: "ios",
+  },
 ];
 
 export function postsByType(type: PostType): PostMeta[] {
@@ -178,6 +206,8 @@ const BODIES: Record<string, () => ReactNode> = {
   "publish-android-app": PublishAndroidPost,
   "create-apple-developer-account": AppleDevPost,
   "publish-ios-app": PublishIosPost,
+  "realistic-3d-keywords": Realistic3dPost,
+  "ship-ios-from-cli": IosCliPost,
 };
 
 function PlayConsolePost() {
