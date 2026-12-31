@@ -22,7 +22,7 @@ const CV_URL =
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 py-20 sm:px-10">
+    <section className="relative flex w-full flex-col items-center overflow-hidden px-6 pb-20 pt-10 sm:px-10">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,var(--hero-glow),transparent_60%)]" />
 
       <div className="absolute right-6 top-6 z-20 sm:right-10">
