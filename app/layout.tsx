@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: "Faysal Ahmed — Mobile & Full-Stack Engineer",
   description:
     "Mobile Application Developer at Nerddevs Limited. I build and ship mobile and full-stack web products — Play Store, App Store, and VPS.",
-  metadataBase: new URL("https://faysalahmed.dev"),
+  metadataBase: new URL("https://faysalahmedswe.vercel.app"),
   openGraph: {
     title: "Faysal Ahmed — Mobile & Full-Stack Engineer",
     description:
