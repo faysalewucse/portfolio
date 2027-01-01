@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { IosCliPost } from "./IosCliPost";
 import { Realistic3dPost } from "./Realistic3dPost";
+import { ThreejsPromptPost } from "./ThreejsPromptPost";
 
 export type PostType = "tech" | "islam";
 
@@ -172,6 +173,16 @@ export const POSTS: PostMeta[] = [
     category: "app",
     subcategory: "ios",
   },
+  {
+    slug: "threejs-website-prompt",
+    title: "One prompt for a 3D scroll website, and the 8 techniques inside it",
+    summary:
+      "A Three.js prompt you can copy, with a plain explanation of what each technique does. In English and Bangla.",
+    date: "2027-01-01",
+    readMinutes: 7,
+    type: "tech",
+    category: "ai",
+  },
 ];
 
 export function postsByType(type: PostType): PostMeta[] {
@@ -208,6 +219,7 @@ const BODIES: Record<string, () => ReactNode> = {
   "publish-ios-app": PublishIosPost,
   "realistic-3d-keywords": Realistic3dPost,
   "ship-ios-from-cli": IosCliPost,
+  "threejs-website-prompt": ThreejsPromptPost,
 };
 
 function PlayConsolePost() {
