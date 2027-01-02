@@ -4,7 +4,7 @@ import { NAVY_TEAL_SKILL } from "./navyTealSkill";
 const PALETTE = [
   { name: "navy-900", hex: "#0E2238", use: "Sidebar, headings" },
   { name: "navy-800", hex: "#143250", use: "Active tabs" },
-  { name: "teal-600", hex: "#2A8C9C", use: "Primary actions" },
+  { name: "teal-600", hex: "#237A89", use: "Primary actions" },
   { name: "teal-50", hex: "#E6F4F6", use: "Tinted areas" },
   { name: "canvas", hex: "#F3F6F9", use: "App background" },
   { name: "surface", hex: "#FFFFFF", use: "Cards, inputs" },
@@ -39,15 +39,15 @@ const RULES = [
 ];
 
 const KPIS = [
-  { label: "Orders", value: "1,284", trend: "↑ 8.2%", color: "#16A34A" },
-  { label: "Revenue", value: "$42.6k", trend: "↑ 3.1%", color: "#16A34A" },
-  { label: "Returns", value: "37", trend: "↓ 1.4%", color: "#E5484D" },
+  { label: "Orders", value: "1,284", trend: "↑ 8.2%", color: "#15803D" },
+  { label: "Revenue", value: "$42.6k", trend: "↑ 3.1%", color: "#15803D" },
+  { label: "Returns", value: "37", trend: "↓ 1.4%", color: "#C62828" },
 ];
 
 const ROWS = [
-  { name: "Order 1042", status: "Confirmed", color: "#16A34A" },
-  { name: "Order 1041", status: "Pending", color: "#F59E0B" },
-  { name: "Order 1040", status: "Cancelled", color: "#E5484D" },
+  { name: "Order 1042", status: "Confirmed", color: "#15803D", dot: "#16A34A" },
+  { name: "Order 1041", status: "Pending", color: "#B45309", dot: "#F59E0B" },
+  { name: "Order 1040", status: "Cancelled", color: "#C62828", dot: "#E5484D" },
 ];
 
 const CARD = "rounded-[14px] border border-[#E5EAF0] bg-white";
@@ -68,7 +68,7 @@ function Preview() {
           <div
             key={item}
             className={`rounded-[10px] px-3 py-2 ${
-              i === 0 ? "bg-[#2A8C9C] font-semibold text-white" : "text-white/80"
+              i === 0 ? "bg-[#237A89] font-semibold text-white" : "text-white/80"
             }`}
           >
             {item}
@@ -80,9 +80,9 @@ function Preview() {
         <div className="flex items-center justify-between gap-3">
           <div>
             <div className="text-[17px] font-bold text-[#0E2238]">Dashboard</div>
-            <div className="text-[#64748B]">Today at a glance</div>
+            <div className="text-[#5B6B82]">Today at a glance</div>
           </div>
-          <div className="shrink-0 rounded-[10px] bg-[#2A8C9C] px-3 py-2 font-semibold text-white">
+          <div className="shrink-0 rounded-[10px] bg-[#237A89] px-3 py-2 font-semibold text-white">
             + New order
           </div>
         </div>
@@ -90,7 +90,7 @@ function Preview() {
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {KPIS.map((k) => (
             <div key={k.label} className={`${CARD} p-2.5 sm:p-3`}>
-              <div className="text-[#64748B]">{k.label}</div>
+              <div className="text-[#5B6B82]">{k.label}</div>
               <div className="text-[16px] font-bold sm:text-[18px]">{k.value}</div>
               <div className="font-semibold" style={{ color: k.color }}>
                 {k.trend}
@@ -105,8 +105,8 @@ function Preview() {
             <svg viewBox="0 0 200 84" className="mt-2 w-full">
               <defs>
                 <linearGradient id="navy-teal-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#2A8C9C" stopOpacity="0.25" />
-                  <stop offset="1" stopColor="#2A8C9C" stopOpacity="0" />
+                  <stop offset="0" stopColor="#237A89" stopOpacity="0.25" />
+                  <stop offset="1" stopColor="#237A89" stopOpacity="0" />
                 </linearGradient>
               </defs>
               {[14, 42, 70].map((y) => (
@@ -124,7 +124,7 @@ function Preview() {
               <path
                 d="M4 62L42 48L80 54L118 30L156 36L196 14"
                 fill="none"
-                stroke="#2A8C9C"
+                stroke="#237A89"
                 strokeWidth="2"
                 strokeLinejoin="round"
               />
@@ -142,7 +142,10 @@ function Preview() {
                   className="flex items-center gap-1.5"
                   style={{ color: r.color }}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ background: r.dot }}
+                  />
                   {r.status}
                 </span>
               </div>
@@ -256,36 +259,40 @@ export function NavyTealSkillPost() {
       </pre>
 
       <h2>
-        One thing to watch: contrast{" "}
-        <BnInline>· কনট্রাস্টের দিকে খেয়াল রাখুন</BnInline>
+        Two shades for every status{" "}
+        <BnInline>· প্রতিটা স্ট্যাটাসের দুটো রং</BnInline>
       </h2>
       <p>
-        The skill asks Claude to check for AA contrast, which means 4.5:1 for
-        normal text. White on teal-600 comes to about 3.9:1, and the green, amber
-        and red status text on its tints falls short too. If you need to meet AA,
-        use these darker shades for text and filled buttons, and keep the
-        originals for dots and icons:
+        Bright green, amber and red look good as dots but are hard to read as
+        text. My first version used one shade for both and missed AA contrast,
+        which asks for 4.5:1 on normal text. Now each status has a bright shade
+        for dots and icons, and a darker one for text:
       </p>
       <Bn>
-        Skill-টা Claude-কে AA কনট্রাস্ট দেখে নিতে বলে, মানে সাধারণ লেখার জন্য
-        ৪.৫:১। কিন্তু teal-600-এর ওপর সাদা লেখায় সেটা প্রায় ৩.৯:১, আর সবুজ,
-        হলুদ ও লাল স্ট্যাটাসের লেখাতেও কম পড়ে। AA মানতে হলে লেখা আর ভরাট বাটনে
-        নিচের গাঢ় রংগুলো নিন। ডট আর আইকনে আগের রংই রাখুন।
+        উজ্জ্বল সবুজ, হলুদ আর লাল ডট হিসেবে সুন্দর, কিন্তু লেখায় পড়তে কষ্ট হয়।
+        প্রথম ভার্সনে দুটোতেই একই রং ছিল, তাই AA কনট্রাস্ট (সাধারণ লেখার জন্য
+        ৪.৫:১) পূরণ হতো না। এখন ডট আর আইকনের জন্য উজ্জ্বল রং, আর লেখার জন্য গাঢ়
+        রং আলাদা করা আছে:
       </Bn>
       <ul>
         <li>
-          Teal button: <code>#237A89</code>
+          Success: dot <code>#16A34A</code>, text <code>#15803D</code>
         </li>
         <li>
-          Success text: <code>#15803D</code>
+          Warning: dot <code>#F59E0B</code>, text <code>#B45309</code>
         </li>
         <li>
-          Warning text: <code>#B45309</code>
-        </li>
-        <li>
-          Danger text: <code>#C62828</code>
+          Danger: dot <code>#E5484D</code>, text <code>#C62828</code>
         </li>
       </ul>
+      <p>
+        If you swap in your own brand colours, check white text on your main
+        button colour first.
+      </p>
+      <Bn>
+        নিজের ব্র্যান্ডের রং বসালে আগে দেখে নিন মূল বাটনের রঙের ওপর সাদা লেখা
+        ঠিকমতো পড়া যায় কি না।
+      </Bn>
 
       <h2>
         The full skill <BnInline>· পুরো ফাইল</BnInline>

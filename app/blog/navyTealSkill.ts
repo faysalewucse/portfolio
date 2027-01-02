@@ -16,21 +16,22 @@ A calm, professional, data-dense admin style: deep navy sidebar, teal primary ac
 | navy-900 | #0E2238 | Sidebar background (top), headings |
 | navy-800 | #143250 | Sidebar background (bottom of gradient), active segmented tab, dark promo card |
 | navy-700 | #1D4266 | Sidebar hover |
-| teal-600 | #2A8C9C | Primary buttons, active nav item, key icons, chart line |
-| teal-500 | #3AA3B2 | Hover, brand accent, avatar ring |
+| teal-700 | #1C6573 | Hover on teal buttons, teal text on teal-50 |
+| teal-600 | #237A89 | Primary buttons, active nav item, teal text and links, key icons, chart line |
+| teal-500 | #3AA3B2 | Accent on navy (wordmark), avatar ring. Never behind white text |
 | teal-50 | #E6F4F6 | Teal tinted backgrounds, highlighted calendar column |
 | canvas | #F3F6F9 | App background |
 | surface | #FFFFFF | Cards, inputs, tables |
 | border | #E5EAF0 | Card borders, table dividers, input borders |
 | text-primary | #0F1E33 | Main text and numbers |
-| text-secondary | #64748B | Labels, subtitles, meta text |
-| success | #16A34A on #E8F7EE | Confirmed, available, positive trend |
-| warning | #F59E0B on #FEF3E2 | Pending, reserved, follow up |
-| danger | #E5484D on #FDECEC | Cancelled, end call, negative |
+| text-secondary | #5B6B82 | Labels, subtitles, meta text |
+| success | text #15803D on #E8F7EE, dot #16A34A | Confirmed, available, positive trend |
+| warning | text #B45309 on #FEF3E2, dot #F59E0B | Pending, reserved, follow up |
+| danger | text and button fill #C62828 on #FDECEC, dot #E5484D | Cancelled, end call, negative |
 | info | #2563EB on #EAF1FE | Occupied, arriving soon, links |
 | neutral | #CBD5E1 | Out of service, disabled |
 
-Status colours appear as a small filled dot + coloured text, or as a soft pill (tinted background, coloured text). Never as solid loud badges.
+Status colours appear as a small filled dot + coloured text, or as a soft pill (tinted background, coloured text). Never as solid loud badges. Text always uses the darker text shade; the brighter dot shade is only for dots and icons.
 
 ### Typography
 - Font: Inter (web) / Inter or Plus Jakarta Sans via google_fonts (Flutter). Fallback system-ui.
@@ -90,20 +91,21 @@ Tailwind + shadcn/ui. Put the tokens in CSS variables and the Tailwind theme:
 \`\`\`css
 :root {
   --navy-900:#0E2238; --navy-800:#143250; --navy-700:#1D4266;
-  --teal-600:#2A8C9C; --teal-500:#3AA3B2; --teal-50:#E6F4F6;
+  --teal-700:#1C6573; --teal-600:#237A89; --teal-500:#3AA3B2; --teal-50:#E6F4F6;
   --canvas:#F3F6F9; --surface:#FFFFFF; --border:#E5EAF0;
-  --text:#0F1E33; --muted:#64748B;
-  --success:#16A34A; --warning:#F59E0B; --danger:#E5484D; --info:#2563EB;
+  --text:#0F1E33; --muted:#5B6B82;
+  --success:#15803D; --warning:#B45309; --danger:#C62828; --info:#2563EB;
+  --success-dot:#16A34A; --warning-dot:#F59E0B; --danger-dot:#E5484D;
   --radius-card:14px; --radius-control:10px;
 }
 \`\`\`
 Charts: Recharts (AreaChart with linearGradient fill, PieChart with innerRadius for the donut).
 
 ### Flutter
-Material 3 with a custom ThemeData: \`scaffoldBackgroundColor: Color(0xFFF3F6F9)\`, \`colorScheme.primary: Color(0xFF2A8C9C)\`, cards \`RoundedRectangleBorder(borderRadius: 14)\` with 1px \`Color(0xFFE5EAF0)\` side and elevation 0 plus a soft BoxShadow, inputs \`OutlineInputBorder(radius 10)\` filled white, 44px height. Keep tokens in \`lib/theme/app_colors.dart\` and \`lib/theme/app_theme.dart\`. Charts: fl_chart. On mobile, the sidebar becomes a navy Drawer or a bottom NavigationBar with a teal indicator, KPI cards become a 2-column grid, and tables become list cards.
+Material 3 with a custom ThemeData: \`scaffoldBackgroundColor: Color(0xFFF3F6F9)\`, \`colorScheme.primary: Color(0xFF237A89)\`, cards \`RoundedRectangleBorder(borderRadius: 14)\` with 1px \`Color(0xFFE5EAF0)\` side and elevation 0 plus a soft BoxShadow, inputs \`OutlineInputBorder(radius 10)\` filled white, 44px height. Keep tokens in \`lib/theme/app_colors.dart\` and \`lib/theme/app_theme.dart\`. Charts: fl_chart. On mobile, the sidebar becomes a navy Drawer or a bottom NavigationBar with a teal indicator, KPI cards become a 2-column grid, and tables become list cards.
 
 ### Dark mode (only when asked)
-Canvas #0B1624, surface #12233A, border #1F3450, text #E6EDF5, muted #94A3B8; keep teal accent and status colours, lower tint backgrounds to 15% opacity.
+Canvas #0B1624, surface #12233A, border #1F3450, text #E6EDF5, muted #94A3B8; keep teal-600 for button fills and use #5CC0CE for teal text and icons. Status text: success #4ADE80, warning #FBBF24, danger #FCA5A5, info #93C5FD, on tints of the dot colours at 15% opacity.
 
 ## Before finishing
-Check: one primary teal action per area, consistent radius, status colours correct, numbers right-aligned in tables, contrast AA for text on teal and navy, spacing on the 4px scale.`;
+Check: one primary teal action per area, consistent radius, status colours correct, numbers right-aligned in tables, contrast AA (4.5:1) for all text, including status pills and text on teal and navy, spacing on the 4px scale.`;
