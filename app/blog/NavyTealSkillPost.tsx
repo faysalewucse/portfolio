@@ -1,5 +1,17 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { Bn, BnInline } from "./bangla";
-import { NAVY_TEAL_SKILL } from "./navyTealSkill";
+import { CopyButton } from "./CopyButton";
+
+// The downloadable file is the only copy of the skill; the post shows it as is.
+// After editing it, rebuild public/skills/navy-teal-dashboard-ui.zip too.
+const SKILL = readFileSync(
+  join(process.cwd(), "public/skills/navy-teal-dashboard-ui/SKILL.md"),
+  "utf8",
+).trimEnd();
+
+const INSTALL =
+  "curl -fsSL --create-dirs -o ~/.claude/skills/navy-teal-dashboard-ui/SKILL.md https://faysalahmedswe.vercel.app/skills/navy-teal-dashboard-ui/SKILL.md";
 
 const PALETTE = [
   { name: "navy-900", hex: "#0E2238", use: "Sidebar, headings" },
@@ -164,15 +176,16 @@ export function NavyTealSkillPost() {
         Ask AI for an admin dashboard five times and you get five different
         designs. I build a lot of admin panels and management systems, so I
         wrote my design rules down once, as a Claude skill. Claude reads it
-        before it draws a screen. The full file is at the end of this post, free
-        to copy.
+        before it draws a screen. You can{" "}
+        <a href="#install">install it with one command</a>, or read the full
+        file at the end of this post.
       </p>
       <Bn>
         AI-কে পাঁচবার অ্যাডমিন ড্যাশবোর্ড বানাতে বললে পাঁচ রকম ডিজাইন পাবেন।
         আমাকে প্রায়ই অ্যাডমিন প্যানেল আর ম্যানেজমেন্ট সিস্টেম বানাতে হয়, তাই
         ডিজাইনের নিয়মগুলো একবারে লিখে একটা Claude skill বানিয়ে নিয়েছি। স্ক্রিন
-        বানানোর আগে Claude সেটা পড়ে নেয়। পুরো ফাইলটা লেখার শেষে আছে, কপি করে
-        নিতে পারেন।
+        বানানোর আগে Claude সেটা পড়ে নেয়। নিচের একটা কমান্ড দিয়েই এটা
+        ইনস্টল করা যায়। পুরো ফাইলটা লেখার শেষে আছে।
       </Bn>
 
       <h2>
@@ -233,24 +246,63 @@ export function NavyTealSkillPost() {
         </div>
       ))}
 
-      <h2>
-        How to use it <BnInline>· যেভাবে ব্যবহার করবেন</BnInline>
+      <h2 id="install">
+        Install it <BnInline>· ইনস্টল করুন</BnInline>
       </h2>
-      <p>In Claude Code, make a folder for the skill:</p>
-      <pre>
-        <code>mkdir -p ~/.claude/skills/navy-teal-dashboard-ui</code>
-      </pre>
+      <h3>
+        <span className="text-foreground">Claude Code, on macOS or Linux</span>
+      </h3>
       <p>
-        Save the text below in that folder as <code>SKILL.md</code>, and change
-        my name in the description to yours. To share it with a team, put the
-        folder in the project’s <code>.claude/skills/</code> instead. Then ask
-        for a screen as you normally would, or call it by name:
+        Paste this in a terminal. Run it again any time to get the latest
+        version; it replaces the file.
       </p>
       <Bn>
-        Claude Code-এ ওপরের কমান্ড দিয়ে ফোল্ডারটা বানান। নিচের লেখাটা সেখানে
-        SKILL.md নামে সেভ করুন, আর বর্ণনায় আমার নামের জায়গায় নিজের নাম দিন।
-        টিমের সবার জন্য হলে ফোল্ডারটা প্রজেক্টের .claude/skills/-এ রাখুন। তারপর
-        স্বাভাবিকভাবেই স্ক্রিন বানাতে বলুন, বা নাম ধরে ডাকুন:
+        টার্মিনালে এটা পেস্ট করুন। পরে নতুন ভার্সন নিতে চাইলে আবার চালান, পুরোনো
+        ফাইলটা বদলে যাবে।
+      </Bn>
+      <pre className="whitespace-pre-wrap break-all">
+        <code>{INSTALL}</code>
+      </pre>
+      <CopyButton text={INSTALL} label="Copy command" />
+      <p>
+        For one project only, run it from the project folder and change{" "}
+        <code>~/.claude</code> to <code>.claude</code>.
+      </p>
+      <Bn>
+        শুধু একটা প্রজেক্টের জন্য চাইলে প্রজেক্টের ফোল্ডার থেকে চালান, আর ~/.claude
+        বদলে .claude লিখুন।
+      </Bn>
+
+      <h3>
+        <span className="text-foreground">Claude app or claude.ai</span>
+      </h3>
+      <p>
+        <a href="/skills/navy-teal-dashboard-ui.zip" download>
+          Download the ZIP
+        </a>{" "}
+        and don’t unpack it. In Claude, open <strong>Plugins</strong>, click{" "}
+        <strong>Add</strong>, then <strong>Upload skill</strong>, or{" "}
+        <strong>Upload plugin</strong> if that is what you see. Older versions
+        have it under <strong>Customize → Skills</strong>. You need a paid plan
+        with code execution turned on.
+      </p>
+      <Bn>
+        ZIP ফাইলটা নামান, খুলবেন না। Claude-এ Plugins থেকে Add চাপুন, তারপর Upload
+        skill, বা সেটা না থাকলে Upload plugin বেছে নিন। পুরোনো ভার্সনে এটা
+        Customize → Skills-এ থাকে। পেইড প্ল্যান লাগবে, আর code execution চালু থাকতে
+        হবে।
+      </Bn>
+
+      <h3>
+        <span className="text-foreground">Then use it</span>
+      </h3>
+      <p>
+        Start a new session and ask for a screen as you normally would. In
+        Claude Code you can also call it by name:
+      </p>
+      <Bn>
+        নতুন সেশন খুলে স্বাভাবিকভাবেই স্ক্রিন বানাতে বলুন। Claude Code-এ নাম ধরেও
+        ডাকতে পারেন:
       </Bn>
       <pre className="whitespace-pre-wrap">
         <code>
@@ -305,12 +357,13 @@ export function NavyTealSkillPost() {
         রংগুলো বদলে নিজের ব্র্যান্ডের রং দিন, কাঠামোটা রেখে দিন। আসল কাজটা
         কাঠামোই করে।
       </Bn>
+      <CopyButton text={SKILL} label="Copy the full file" />
       <pre
         tabIndex={0}
         aria-label="Full SKILL.md text"
         className="max-h-[600px] overflow-y-auto whitespace-pre-wrap"
       >
-        <code>{NAVY_TEAL_SKILL}</code>
+        <code>{SKILL}</code>
       </pre>
     </>
   );

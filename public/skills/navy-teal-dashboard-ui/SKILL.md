@@ -1,7 +1,6 @@
-// The full SKILL.md, shown as copyable text in NavyTealSkillPost.
-export const NAVY_TEAL_SKILL = `---
+---
 name: "navy-teal-dashboard-ui"
-description: "Use when building any admin dashboard, SaaS, ERP or management-system UI (web or Flutter) for Faysal: navy sidebar, teal accent, soft white cards, clean data-dense layout."
+description: "Use when building any admin dashboard, SaaS, ERP or management-system UI (web or Flutter): navy sidebar, teal accent, soft white cards, clean data-dense layout."
 ---
 
 # Navy + Teal Dashboard UI
@@ -88,7 +87,7 @@ Status colours appear as a small filled dot + coloured text, or as a soft pill (
 
 ### Web (React / Next.js)
 Tailwind + shadcn/ui. Put the tokens in CSS variables and the Tailwind theme:
-\`\`\`css
+```css
 :root {
   --navy-900:#0E2238; --navy-800:#143250; --navy-700:#1D4266;
   --teal-700:#1C6573; --teal-600:#237A89; --teal-500:#3AA3B2; --teal-50:#E6F4F6;
@@ -98,14 +97,14 @@ Tailwind + shadcn/ui. Put the tokens in CSS variables and the Tailwind theme:
   --success-dot:#16A34A; --warning-dot:#F59E0B; --danger-dot:#E5484D;
   --radius-card:14px; --radius-control:10px;
 }
-\`\`\`
+```
 Charts: Recharts (AreaChart with linearGradient fill, PieChart with innerRadius for the donut).
 
 ### Flutter
-Material 3 with a custom ThemeData: \`scaffoldBackgroundColor: Color(0xFFF3F6F9)\`, \`colorScheme.primary: Color(0xFF237A89)\`, cards \`RoundedRectangleBorder(borderRadius: 14)\` with 1px \`Color(0xFFE5EAF0)\` side and elevation 0 plus a soft BoxShadow, inputs \`OutlineInputBorder(radius 10)\` filled white, 44px height. Keep tokens in \`lib/theme/app_colors.dart\` and \`lib/theme/app_theme.dart\`. Charts: fl_chart. On mobile, the sidebar becomes a navy Drawer or a bottom NavigationBar with a teal indicator, KPI cards become a 2-column grid, and tables become list cards.
+Material 3 with a custom ThemeData: `scaffoldBackgroundColor: Color(0xFFF3F6F9)`, `colorScheme.primary: Color(0xFF237A89)`, cards `RoundedRectangleBorder(borderRadius: 14)` with 1px `Color(0xFFE5EAF0)` side and elevation 0 plus a soft BoxShadow, inputs `OutlineInputBorder(radius 10)` filled white, 44px height. Keep tokens in `lib/theme/app_colors.dart` and `lib/theme/app_theme.dart`. Charts: fl_chart. On mobile, the sidebar becomes a navy Drawer or a bottom NavigationBar with a teal indicator, KPI cards become a 2-column grid, and tables become list cards.
 
 ### Dark mode (only when asked)
 Canvas #0B1624, surface #12233A, border #1F3450, text #E6EDF5, muted #94A3B8; keep teal-600 for button fills and use #5CC0CE for teal text and icons. Status text: success #4ADE80, warning #FBBF24, danger #FCA5A5, info #93C5FD, on tints of the dot colours at 15% opacity.
 
 ## Before finishing
-Check: one primary teal action per area, consistent radius, status colours correct, numbers right-aligned in tables, contrast AA (4.5:1) for all text, including status pills and text on teal and navy, spacing on the 4px scale.`;
+Check: one primary teal action per area, consistent radius, status colours correct, numbers right-aligned in tables, contrast AA (4.5:1) for all text, including status pills and text on teal and navy, spacing on the 4px scale.

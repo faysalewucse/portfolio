@@ -193,7 +193,7 @@ export const POSTS: PostMeta[] = [
     slug: "navy-teal-dashboard-skill",
     title: "The Claude skill I use to keep every dashboard looking the same",
     summary:
-      "A navy and teal design system written as one SKILL.md file, with the full text to copy. In English and Bangla.",
+      "A navy and teal design system written as one SKILL.md file you can install with one command. In English and Bangla.",
     date: "2027-01-02",
     readMinutes: 8,
     type: "tech",
