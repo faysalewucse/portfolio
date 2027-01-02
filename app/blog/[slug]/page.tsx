@@ -49,13 +49,7 @@ export default async function PostPage({
   const next = idx < POSTS.length - 1 ? POSTS[idx + 1] : null;
 
   return (
-    <article className="mx-auto w-full max-w-[1200px] px-6 py-16 sm:px-10 sm:py-24">
-      <div className="mb-10 font-mono text-xs uppercase tracking-widest text-muted">
-        <Link href="/blog" className="transition-colors hover:text-accent">
-          ← All posts
-        </Link>
-      </div>
-
+    <article className="mx-auto w-full max-w-[1200px] px-6 pb-16 pt-8 sm:px-10 sm:pb-24 sm:pt-10">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
         <div className="min-w-0">
           <header>

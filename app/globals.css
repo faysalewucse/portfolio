@@ -36,6 +36,11 @@
   color-scheme: light;
 }
 
+/* Blog pages sit on pure white in the light theme; the homepage keeps its grey. */
+:root.theme-light:has(.blog-page) {
+  --bg: #ffffff;
+}
+
 @theme inline {
   --color-background: var(--bg);
   --color-foreground: var(--text);

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function BlogIndexPage() {
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-6 py-24 sm:px-10 sm:py-32">
+    <div className="mx-auto w-full max-w-[1200px] px-6 pb-24 pt-8 sm:px-10 sm:pb-32 sm:pt-10">
       <div className="mb-20 max-w-2xl">
         <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
           [ Writing ]
