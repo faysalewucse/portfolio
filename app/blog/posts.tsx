@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { IosCliPost } from "./IosCliPost";
+import { NavyTealSkillPost } from "./NavyTealSkillPost";
 import { Realistic3dPost } from "./Realistic3dPost";
 import { ThreejsPromptPost } from "./ThreejsPromptPost";
 
@@ -54,6 +55,11 @@ export const TAXONOMY: TypeDef[] = [
         slug: "ai",
         label: "AI",
         description: "Prompts and creative workflows.",
+      },
+      {
+        slug: "skills",
+        label: "Skills",
+        description: "Reusable instructions for Claude.",
       },
     ],
   },
@@ -183,6 +189,16 @@ export const POSTS: PostMeta[] = [
     type: "tech",
     category: "ai",
   },
+  {
+    slug: "navy-teal-dashboard-skill",
+    title: "The Claude skill I use to keep every dashboard looking the same",
+    summary:
+      "A navy and teal design system written as one SKILL.md file, with the full text to copy. In English and Bangla.",
+    date: "2027-01-02",
+    readMinutes: 8,
+    type: "tech",
+    category: "skills",
+  },
 ];
 
 export function postsByType(type: PostType): PostMeta[] {
@@ -220,6 +236,7 @@ const BODIES: Record<string, () => ReactNode> = {
   "realistic-3d-keywords": Realistic3dPost,
   "ship-ios-from-cli": IosCliPost,
   "threejs-website-prompt": ThreejsPromptPost,
+  "navy-teal-dashboard-skill": NavyTealSkillPost,
 };
 
 function PlayConsolePost() {
