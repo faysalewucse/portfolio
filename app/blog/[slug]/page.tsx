@@ -71,7 +71,7 @@ export default async function PostPage({
               style={{ boxShadow: "0 0 8px var(--accent)" }}
             />
 
-            <p className="mt-10 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
+            <p className="post-text mt-10 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">
               {meta.summary}
             </p>
           </header>
@@ -112,7 +112,7 @@ function MoreWritingSidebar({
 
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start">
-      <div className="border border-border bg-surface p-6">
+      <div className="related-card border border-border bg-surface p-6">
         <div className="mb-6 flex items-center justify-between">
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
             More <span className="text-accent">{typeLabel}</span> writing

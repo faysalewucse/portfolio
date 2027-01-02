@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 // The site fonts are Latin-only, so Bangla text brings its own.
 const bangla = Hind_Siliguri({
   subsets: ["bengali"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 

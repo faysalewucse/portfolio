@@ -477,3 +477,19 @@ body {
     transition: none;
   }
 }
+
+/* Light-theme blog reading text: near-black and a step heavier, because Manrope
+   looks thin and grey on pure white. Bold text and headings step up with it. */
+:root.theme-light .blog-page :is(.prose, .post-text) {
+  --muted: var(--text);
+  font-weight: 500;
+}
+:root.theme-light .blog-page .prose :is(h2, h3) { font-weight: 600; }
+:root.theme-light .blog-page .prose strong { font-weight: 700; }
+
+/* Related articles card: a soft teal tint, with a darker accent so the small
+   text stays readable on it. */
+:root.theme-light .related-card {
+  --surface: #ecf5f8;
+  --accent: #0e7490;
+}
